@@ -1,5 +1,12 @@
 <script setup>
+import {useRouter} from "vue-router";
 
+const router = useRouter()
+function logout() {
+  localStorage.removeItem("token");
+
+  router.push("/login");
+}
 </script>
 
 <template>
@@ -10,7 +17,7 @@
       <router-link to="/best" class="p-3 cursor-pointer hover:text-gray-500">Bestseller</router-link>
       <router-link to="/cabinet" class="p-3 cursor-pointer hover:text-gray-500">Shaxsiy Kabinet</router-link>
       <router-link to="/login" class="p-3 cursor-pointer hover:text-gray-500">Kirish</router-link>
-      <router-link to="/logout" class="p-3 cursor-pointer hover:text-gray-500">Chiqish</router-link>
+      <li  @click="logout" class="p-3 cursor-pointer hover:text-gray-500">Chiqish</li>
     </ul>
   </header>
 </template>

@@ -1,17 +1,53 @@
 <script setup>
+import { book } from "@/store/book.js"
+import {computed, watch} from "vue"
+import { useRoute } from "vue-router"
+
+const route = useRoute()
+
+
+watch(
+  () => route.params.id,
+  (id) =>{
+    if (id) {
+      book().fetchBooks(id)
+    } else {
+      book().fetchBooks()
+    }
+  },
+  {
+    immediate: true
+  }
+)
+const books = computed(() => book().getBooks)
 
 </script>
 
 <template>
-  <div class="col-span-3 bg-gray-100 border rounded shadow-lg">
-    <img alt="#" src="/home/boburzhondev/developer/junior/book-front/src/assets/img/dollar copy.jpeg"/>
-    <div>
-      <h5 class="font-bold text-2xl px-2">Moliya</h5>
-      <p class="px-2 pt-4">Pul bu qo'lning kiridir...</p>
-      <router-link class="bg-blue-500 text-white py-1 px-3 rounded float-right mr-3 mb-3" to="/book-content">
+
+  <div
+    v-for="book of books"
+    class="
+             rounded-xl
+             shadow-md
+              col-span-1
+            bg-gray-100 border rounder ">
+
+    <img class="h-48 w-full object-cover  md:w-48"
+         :src=" 'http://localhost:9403' + book.image.contentUrl" alt="#" />
+
+    <div class="col-auto">
+      <h5 class="font-bold text-2xl px-2">{{book.name}}</h5>
+      <p class="px-2 pt-2 ">{{book.description}}</p>
+      <router-link
+        :to="'/book-content/' + book.id"
+        href="#"
+        class="bg-blue-500 text-white py-1 px-3 rounded float-right mr-3 mb-3"
+      >
         O'qish
       </router-link>
     </div>
+
   </div>
 </template>
 
