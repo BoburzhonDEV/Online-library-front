@@ -1,7 +1,7 @@
 <script setup>
-import {computed} from "vue";
-import {useRoute} from "vue-router";
-import {book} from "@/store/book.js";
+import { computed } from "vue";
+import { useRoute } from "vue-router";
+import { book } from "@/store/book.js";
 
 const route = useRoute();
 const bookStore = book();
@@ -27,10 +27,7 @@ const changePage = async (page) => {
 </script>
 
 <template>
-  <div
-    v-if="totalPages > 1"
-    class="flex justify-center mt-6 mb-6"
-  >
+  <div v-if="totalPages > 1">
     <nav
       aria-label="Pagination"
       class="inline-flex -space-x-px rounded-md shadow-sm"
@@ -107,7 +104,3 @@ const changePage = async (page) => {
     </nav>
   </div>
 </template>
-
-<style>
-
-</style>

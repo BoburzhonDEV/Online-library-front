@@ -9,17 +9,10 @@ const bookStore = book();
 watch(
   () => route.params.id,
   async (id) => {
-    try {
-      await bookStore.fetchBooks(
-        id || null,
-        1
-      );
-    } catch (error) {
-      console.error(
-        "Kitoblarni olishda xatolik:",
-        error
-      );
-    }
+    await bookStore.fetchBooks(
+      id || null,
+      1
+    );
   },
   {
     immediate: true

@@ -1,10 +1,12 @@
 <script setup>
-import {category} from "@/store/category.js"
-import {computed} from "vue"
+import { category } from "@/store/category.js";
+import { computed } from "vue";
 
-category().fetchCategories()
+const categoryStore = category();
 
-const categories = computed(() => category().getCategories)
+categoryStore.fetchCategories();
+
+const categories = computed(() => categoryStore.getCategories);
 </script>
 
 <template>
@@ -13,15 +15,16 @@ const categories = computed(() => category().getCategories)
       col-span-1
       md:col-span-2
       w-full
+      h-full
       bg-gray-800
       text-white
       shadow-md
       rounded-xl
-      md:min-h-screen
       overflow-hidden
     "
   >
     <ul class="flex md:block overflow-x-auto">
+
       <li
         v-for="item in categories"
         :key="item.id"
@@ -43,10 +46,10 @@ const categories = computed(() => category().getCategories)
           {{ item.name }}
         </router-link>
       </li>
+
     </ul>
   </aside>
 </template>
 
 <style>
-
 </style>
