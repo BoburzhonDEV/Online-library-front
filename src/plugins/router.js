@@ -38,8 +38,14 @@ const routes=[
     beforeEnter: ifAuthorized
   },
   {
-    path:'/book-content',
+    path:'/book-content/:bookId',
     component:()=>import("@/pages/BookContent.vue"),
+    meta: {layout: defineAsyncComponent(()=>import('@/layouts/DefaultLayout.vue'))},
+    beforeEnter: ifAuthorized
+  },
+  {
+    path:'/categories/:id',
+    component:()=>import("@/pages/HomePage.vue"),
     meta: {layout: defineAsyncComponent(()=>import('@/layouts/DefaultLayout.vue'))},
     beforeEnter: ifAuthorized
   }
@@ -47,5 +53,6 @@ const routes=[
 
 export default createRouter({
   history:createWebHistory(),
-  routes
+  routes,
+  linkActiveClass: 'bg-gray-500',
 })
