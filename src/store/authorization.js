@@ -1,23 +1,28 @@
-import {defineStore} from "pinia"
-import axios from "axios"
+import {defineStore} from "pinia";
+import axios from "axios";
 
-export const authorization = defineStore('authorization', {
+export const authorization = defineStore("authorization", {
   actions: {
-    auth(data) {
-      return new Promise((resolve, reject) => {
-        axios.post("http://localhost:9403/api/users/auth", data)
-          .then((response) => {
-            console.log('Token olindi')
-            console.log(response)
+    async auth(data) {
+      try {
+        const response = await axios.post(
+          "http://localhost:9403/api/users/auth",
+          data
+        );
 
-            localStorage.setItem('token', response.data.token)
-            resolve()
-          })
-          .catch(() => {
-            console.log('Token olishda xatolik yuz berdi!')
-            reject()
-          })
-      })
-    }
-  }
-})
+        console.log("Token olindi:", response.data);
+
+        localStorage.setItem("token", response.data.token);
+
+        return response.data;
+      } catch (error) {
+        console.error(
+          "Token olishda xatolik:",
+          error.response?.data || error.message
+        );
+
+        throw error;
+      }
+    },
+  },
+});

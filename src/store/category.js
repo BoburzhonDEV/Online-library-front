@@ -1,4 +1,4 @@
-import { defineStore } from "pinia";
+import {defineStore} from "pinia";
 import axios from "@/plugins/axios.js";
 
 export const category = defineStore("category", {
@@ -68,7 +68,7 @@ export const category = defineStore("category", {
           reject("ID yoki nom kiritilmagan!");
           return;
         }
-        axios.put(`http://localhost:9403/api/categories/${data.id}`, { name: data.name })
+        axios.put(`http://localhost:9403/api/categories/${data.id}`, {name: data.name})
           .then((response) => {
             console.log("Kategoriya nomi o‘zgartirildi", response);
             resolve(response);

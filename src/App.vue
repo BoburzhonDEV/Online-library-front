@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <component :is="$route.meta.layout" />
+  <component :is="$route.meta.layout"/>
 </template>
 
 <style scoped>

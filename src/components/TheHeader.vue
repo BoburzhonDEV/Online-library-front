@@ -1,27 +1,66 @@
 <script setup>
-import {useRouter} from "vue-router";
+import {useRouter} from "vue-router"
 
 const router = useRouter()
-function logout() {
-  localStorage.removeItem("token");
 
-  router.push("/login");
+function logout() {
+  localStorage.removeItem('token')
+  router.push('/login')
 }
 </script>
 
 <template>
-  <header class="bg-gray-800">
-    <ul class="flex ident-10 text-white font-bold">
-      <router-link to="/" class="p-3 cursor-pointer hover:text-gray-500">Bosh sahifa</router-link>
-      <router-link to="/books" class="p-3 cursor-pointer hover:text-gray-500">Kitoblar</router-link>
-      <router-link to="/best" class="p-3 cursor-pointer hover:text-gray-500">Bestseller</router-link>
-      <router-link to="/cabinet" class="p-3 cursor-pointer hover:text-gray-500">Shaxsiy Kabinet</router-link>
-      <router-link to="/login" class="p-3 cursor-pointer hover:text-gray-500">Kirish</router-link>
-      <li  @click="logout" class="p-3 cursor-pointer hover:text-gray-500">Chiqish</li>
-    </ul>
+  <header class="bg-gray-800 text-white">
+    <nav class="overflow-x-auto">
+      <ul
+        class="
+          flex
+          min-w-max
+          md:min-w-0
+          md:flex-wrap
+          font-bold
+        "
+      >
+        <router-link
+          class="px-4 py-3 cursor-pointer hover:text-gray-500 whitespace-nowrap"
+          to="/"
+        >
+          Bosh sahifa
+        </router-link>
+
+        <router-link
+          class="px-4 py-3 cursor-pointer hover:text-gray-500 whitespace-nowrap"
+          to="/book/add"
+        >
+          Kitob qo'shish
+        </router-link>
+
+        <router-link
+          class="px-4 py-3 cursor-pointer hover:text-gray-500 whitespace-nowrap"
+          to="/categories/set"
+        >
+          Kategoriya
+        </router-link>
+
+        <router-link
+          class="px-4 py-3 cursor-pointer hover:text-gray-500 whitespace-nowrap"
+          to="/my"
+        >
+          Shaxsiy
+        </router-link>
+
+
+        <li
+          class="px-4 py-3 cursor-pointer hover:text-gray-500 whitespace-nowrap"
+          @click="logout"
+        >
+          Chiqish
+        </li>
+      </ul>
+    </nav>
   </header>
 </template>
 
-<style scoped>
+<style>
 
 </style>

@@ -2,14 +2,14 @@
 
 import InputForm from "@/components/html/InputForm.vue"
 import {reactive, ref,} from "vue"
-import { authorization} from "@/store/authorization.js"
-import { useRouter } from "vue-router"
+import {authorization} from "@/store/authorization.js"
+import {useRouter} from "vue-router"
 
-let data = reactive({email: '', password: ''})
+let data = reactive({})
 let isError = ref(false)
 let router = useRouter()
 
-function login () {
+function login() {
   console.log('Kirishga bosdingiz!')
   authorization().auth(data)
     .then(() => {
@@ -17,12 +17,12 @@ function login () {
       router.push('/')
 
     })
-    .catch(()=>{
+    .catch(() => {
       isError.value = true
     })
 }
 
-function register () {
+function register() {
   console.log('Registratsiyaga bosdingiz!')
 
   router.push('/register')
@@ -45,47 +45,42 @@ function register () {
 
             <div class="mb-5">
               <InputForm
+                v-model="data.email"
+                input-id="email"
                 input-name="email"
                 label-name="Email"
-                input-id="email"
-                v-model="data.email"
               />
             </div>
 
-
-
-
             <div class="mb-7">
               <InputForm
-                input-name="password"
-                label-name="Parol"
-                input-id="password"
-                input-type="password"
-                input-placeholder="********"
                 v-model="data.password"
+                input-id="password"
+                input-name="password"
+                input-placeholder="********"
+                input-type="password"
+                label-name="Parol"
               />
 
 
             </div>
             <button
-              @click="login"
-              type="button"
               class="text-white font-bold bg-blue-800 w-full py-2 rounded hover:bg-blue-600 focus:ring-2"
+              type="button"
+              @click="login"
             >
               Kirish
             </button>
 
-
-
-            {{data}}
+            <br/><br/>
 
             <button
 
-              @click="register"
-              link="/register"
-              type="button"
               class="text-white font-bold bg-green-700 w-full
                                   py-2 rounded hover:bg-green-400 focus:ring-2"
+              link="/register"
+              type="button"
+              @click="register"
             >
               Akkaunt yo'qmi?
             </button>
